@@ -258,7 +258,8 @@
     if (sb && "IntersectionObserver" in window) {
       $("#sbName").textContent = p.name; $("#sbPrice").innerHTML = money(p.price);
       const io = new IntersectionObserver((en) => { const vis = en.some((x) => x.isIntersecting); sb.hidden = vis || window.innerWidth > 860; });
-      const watch = () => { io.disconnect(); const b = $(".p-info .buy"); if (b) io.observe(b); };
+      const sbLabel = () => { $("#sbAdd").textContent = size ? "أضيفي إلى السلة" : "اختاري المقاس"; };
+      const watch = () => { io.disconnect(); const b = $(".p-info .buy"); if (b) io.observe(b); sbLabel(); };
       watch(); root.addEventListener("click", () => setTimeout(watch, 0));
       $("#sbAdd").addEventListener("click", () => {
         if (size) { addToCart(p, color, size, qty); toast(`أُضيف ${p.name} (${COLORS[color].name}) إلى السلة`); }
